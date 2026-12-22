@@ -176,9 +176,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Meo dung nhanh:
-1) Mo Google Maps tim dia chi -> bam Chia se (Share) -> chon ESP32 NavMap V2 -> bam BAT DAU roi tat man hinh dut tui.
-2) Neu muon test ngay trong phong, bam nut xanh la CHAY MO PHONG."
+            android:text="Meo dung nhanh:\n1) Mo Google Maps tim dia chi -&gt; bam Chia se (Share) -&gt; chon ESP32 NavMap V2 -&gt; bam BAT DAU roi tat man hinh dut tui.\n2) Neu muon test ngay trong phong, bam nut xanh la CHAY MO PHONG."
             android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>

@@ -19,7 +19,7 @@ object RoutingClient {
         extractDirectLatLon(text)?.let { return Pair(it, "Toa do dich") }
 
         // 2. Neu co link (Share tu Google Maps: maps.app.goo.gl hoac google.com/maps)
-        val urlRegex = Regex("https?://\S+")
+        val urlRegex = Regex("https?://\\S+")
         val urlMatch = urlRegex.find(text)
         if (urlMatch != null) {
             val sharedUrl = urlMatch.value.trimEnd('.', ',', ')')
@@ -39,7 +39,7 @@ object RoutingClient {
     }
 
     private fun extractDirectLatLon(s: String): LatLon? {
-        val m = Regex("^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$").find(s) ?: return null
+        val m = Regex("^\\s*(-?\\d{1,2}\\.\\d+)\\s*,\\s*(-?\\d{1,3}\\.\\d+)\\s*\$").find(s) ?: return null
         val lat = m.groupValues[1].toDoubleOrNull() ?: return null
         val lon = m.groupValues[2].toDoubleOrNull() ?: return null
         return if (lat in -90.0..90.0 && lon in -180.0..180.0) LatLon(lat, lon) else null
@@ -72,19 +72,19 @@ object RoutingClient {
 
     private fun extractCoordsFromUrl(url: String): LatLon? {
         // Uu tien 1: Pin chinh xac !3dLAT!4dLON trong link Google Maps
-        Regex("!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)").find(url)?.let { m ->
+        Regex("!3d(-?\\d+\\.\\d+)!4d(-?\\d+\\.\\d+)").find(url)?.let { m ->
             val lat = m.groupValues[1].toDoubleOrNull()
             val lon = m.groupValues[2].toDoubleOrNull()
             if (lat != null && lon != null) return LatLon(lat, lon)
         }
         // Uu tien 2: @LAT,LON
-        Regex("@(-?\d+\.\d+),(-?\d+\.\d+)").find(url)?.let { m ->
+        Regex("@(-?\\d+\\.\\d+),(-?\\d+\\.\\d+)").find(url)?.let { m ->
             val lat = m.groupValues[1].toDoubleOrNull()
             val lon = m.groupValues[2].toDoubleOrNull()
             if (lat != null && lon != null) return LatLon(lat, lon)
         }
         // Uu tien 3: q=LAT,LON hoac ll=LAT,LON
-        Regex("[?&](?:q|ll|query)=(-?\d+\.\d+),(-?\d+\.\d+)").find(url)?.let { m ->
+        Regex("[?&](?:q|ll|query)=(-?\\d+\\.\\d+),(-?\\d+\\.\\d+)").find(url)?.let { m ->
             val lat = m.groupValues[1].toDoubleOrNull()
             val lon = m.groupValues[2].toDoubleOrNull()
             if (lat != null && lon != null) return LatLon(lat, lon)

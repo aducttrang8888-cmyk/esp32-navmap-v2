@@ -177,7 +177,7 @@ object GeoMath {
     fun stripVietnameseAccents(input: String): String {
         val normalized = java.text.Normalizer.normalize(input, java.text.Normalizer.Form.NFD)
         return normalized
-            .replace(Regex("\p{InCombiningDiacriticalMarks}+"), "")
+            .replace(Regex("\\p{InCombiningDiacriticalMarks}+"), "")
             .replace('đ', 'd')
             .replace('Đ', 'D')
     }

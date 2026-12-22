@@ -23,7 +23,7 @@ class GMapNotifListener : NotificationListenerService() {
 
         val combined = "$title $text $subText $bigText".lowercase()
         // Chi lay thong bao dan duong (co don vi khoang cach m/km hoac tu khoa re)
-        val distRegex = Regex("(\d+(?:[.,]\d+)?\s*(?:km|m)\b)", RegexOption.IGNORE_CASE)
+        val distRegex = Regex("(\\d+(?:[.,]\\d+)?\\s*(?:km|m)\\b)", RegexOption.IGNORE_CASE)
         val distMatch = distRegex.find(title) ?: distRegex.find(text) ?: distRegex.find(bigText)
 
         if (distMatch == null && !combined.contains("rẽ") && !combined.contains("turn") && !combined.contains("đi thẳng")) {
