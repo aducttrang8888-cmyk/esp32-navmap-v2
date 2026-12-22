@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ESP32 NavMap V2 (Native 128x160)"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="#161B22"
+            android:padding="10dp"
+            android:text="Trang thai: San sang (Tat man hinh van chay)"
+            android:textColor="#29B6F6"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etIp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:hint="IP ESP32 (vd: 10.13.150.33)"
+                android:inputType="text"
+                android:singleLine="true" />
+
+            <EditText
+                android:id="@+id/etPort"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:hint="5050"
+                android:inputType="number"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Diem den (Go dia chi, toa do lat,lng hoac Share tu Google Maps):"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etDest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="VD: Ho Hoan Kiem, Ha Noi"
+            android:inputType="text"
+            android:maxLines="2" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Nen ban do tren man ST7735:"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <RadioGroup
+            android:id="@+id/rgBgMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbDarkTiles"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Nen duong pho toi" />
+
+            <RadioButton
+                android:id="@+id/rbHudOnly"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="HUD den (0 4G)" />
+        </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/cbUseGMapNotif"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Uu tien mui ten &amp; ten duong tu thong bao Google Maps (neu dang bat song song)" />
+
+        <Button
+            android:id="@+id/btnNotifPerm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CAP QUYEN DOC THONG BAO GOOGLE MAPS"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvLeadLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Bu tre GPS (khac phuc loi bao 50m): +1.0 giay"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <SeekBar
+            android:id="@+id/sbLead"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="20"
+            android:progress="10" />
+
+        <TextView
+            android:id="@+id/tvZoomLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Muc Zoom ban do: 17 (Vua cho xe may)"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <SeekBar
+            android:id="@+id/sbZoom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="2"
+            android:progress="1" />
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#1565C0"
+            android:text="BAT DAU DAN DUONG (GPS THAT)"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnDemo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:backgroundTint="#2E7D32"
+            android:text="CHAY MO PHONG TEST TREN BAN (KHONG CAN RA DUONG)"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:backgroundTint="#C62828"
+            android:text="DUNG DAN DUONG"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Meo dung nhanh:
+1) Mo Google Maps tim dia chi -> bam Chia se (Share) -> chon ESP32 NavMap V2 -> bam BAT DAU roi tat man hinh dut tui.
+2) Neu muon test ngay trong phong, bam nut xanh la CHAY MO PHONG."
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
